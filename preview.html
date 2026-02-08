@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaneHRPro - Unified HR Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #64748b;
+            --accent: #f43f5e;
+            --background: #f8fafc;
+            --foreground: #0f172a;
+            --card: rgba(255, 255, 255, 0.7);
+            --border: rgba(255, 255, 255, 0.3);
+            --radius: 1rem;
+            --hr-primary: #1e293b;
+            --hr-accent: #3b82f6;
+            --prep-primary: #ec4899;
+            --prep-accent: #8b5cf6;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glow: rgba(99, 102, 241, 0.2);
+        }
+
+        [data-theme="dark"] {
+            --background: #0f172a;
+            --foreground: #f8fafc;
+            --card: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --primary: #818cf8;
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --glow: rgba(129, 140, 248, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .landing-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .motion-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .floating {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 0;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        .header {
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trishul-logo {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+        }
+
+        .trishul-logo svg {
+            width: 100%;
+            height: 100%;
+            fill: url(#goldGradient);
+        }
+
+        .trishul-logo .name {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Kalam', cursive;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffd700, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            color: var(--foreground);
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 8rem 2rem;
+            max-width: 900px;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+            letter-spacing: -0.02em;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-2 {
+            background: linear-gradient(to right, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            margin-bottom: 5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .portal-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 3.5rem;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
+        }
+
+        .icon-box {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 2rem;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .hr-card {
+            border-bottom: 6px solid var(--hr-accent);
+        }
+
+        .prep-card {
+            border-bottom: 6px solid var(--prep-primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Demo Sections (Hidden by Default) */
+        .preview-label {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #000;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="landing-page">
+        <div class="motion-bg"></div>
+        <div class="floating" style="top: 10%; left: -50px;"></div>
+        <div class="floating" style="bottom: 10%; right: -50px; animation-delay: -5s; background: var(--secondary);">
+        </div>
+        <header class="header glass animate">
+            <div class="logo-container">
+                <div class="trishul-logo">
+                    <svg viewBox="0 0 24 24">
+                        <defs>
+                            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#f8fafc;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path
+                            d="M12,2L10,5H11V10C9,10 7,9 6,7L5,8C7,11 9,12 11,12V22H13V12C15,12 17,11 19,8L18,7C17,9 15,10 13,10V5H14L12,2Z" />
+                    </svg>
+                    <span class="name">Rane</span>
+                </div>
+                <div class="logo">RaneHR<span>Pro</span></div>
+            </div>
+            <nav style="z-index: 10;">
+                <a href="#">Features</a>
+                <a href="#">Solutions</a>
+                <button id="theme-toggle"
+                    style="background:none; border:none; cursor:pointer; font-size:1.2rem; padding: 5px;">🌓</button>
+                <a href="#" class="btn-primary" style="margin-top: 0;">Login</a>
+            </nav>
+        </header>
+
+        <main class="hero">
+            <h1 class="animate" style="animation-delay: 0.1s;">Unified Platform for <br><span class="text-gradient">HR
+                    Excellence</span> & <br><span class="text-gradient-2">Career Growth</span></h1>
+            <p class="hero-subtitle animate" style="animation-delay: 0.2s;">
+                Master your workforce management with precision or jumpstart your HR career with our AI-powered learning
+                path.
+            </p>
+
+            <div class="portal-cards">
+                <div class="card hr-card animate" style="animation-delay: 0.3s;">
+                    <div class="icon-box">🏢</div>
+                    <h2>Corporate HR Portal</h2>
+                    <p>End-to-end management for teams. Attendance tracking, agency payouts, and employee lifecycles.
+                    </p>
+                    <a href="dashboard_preview.html" class="btn-primary">Explore Portal →</a>
+                </div>
+
+                <div class="card prep-card animate" style="animation-delay: 0.4s;">
+                    <div class="icon-box">🎯</div>
+                    <h2>HR Preparation Hub</h2>
+                    <p>Become a certified HR professional. Mock interviews, resume builders, and compliance audits.</p>
+                    <a href="prep_preview.html" class="btn-primary" style="background: var(--prep-primary);">Start
+                        Learning →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="preview-label">LIVE PREVIEW MODE</div>
+
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        const root = document.documentElement;
+
+        // Initial check
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            root.setAttribute('data-theme', 'dark');
+        }
+
+        toggle.addEventListener('click', () => {
+            const currentTheme = root.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Load thermal preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            root.setAttribute('data-theme', savedTheme);
+        }
+    </script>
+</body>
+
+</html>

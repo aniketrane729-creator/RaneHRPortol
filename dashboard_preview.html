@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaneHRPro - Dashboard Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --background: #f8fafc;
+            --foreground: #0f172a;
+            --sidebar: #1e293b;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --radius: 0.75rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            display: flex;
+            color: var(--foreground);
+        }
+
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar);
+            color: white;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            padding: 0.75rem 1rem;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        nav a.active {
+            border-left: 4px solid var(--primary);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 3rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .activity-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .bullet {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-top: 6px;
+        }
+
+        .back-tag {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #000;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">RaneHR<span>Portal</span></div>
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Employees</a>
+            <a href="#">Attendance</a>
+            <a href="#">Leave Management</a>
+            <a href="#">Payroll</a>
+            <a href="#">Document Center</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>HR Management Dashboard</h1>
+            <div class="actions">
+                <button class="btn-primary">+ Add Employee</button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="card">
+                <span class="stat-label">TOTAL EMPLOYEES</span>
+                <span class="stat-value">248</span>
+            </div>
+            <div class="card">
+                <span class="stat-label">ATTENDANCE TODAY</span>
+                <span class="stat-value">94%</span>
+            </div>
+            <div class="card">
+                <span class="stat-label">LEAVE REQUESTS</span>
+                <span class="stat-value">8</span>
+            </div>
+            <div class="card">
+                <span class="stat-label">PAYROLL STATUS</span>
+                <span class="stat-value">Paid</span>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Recent Activities</h3>
+                <div class="activity-item">
+                    <span class="bullet"></span>
+                    <div>
+                        <p><strong>Sarah Ahmed</strong> onboarded as Senior Dev.</p>
+                        <small style="color: #94a3b8">2 hours ago</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <span class="bullet" style="background: #10b981"></span>
+                    <div>
+                        <p>Payroll generated for <strong>Teamlease Agency</strong>.</p>
+                        <small style="color: #94a3b8">Yesterday</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--sidebar); color: white;">
+                <h3>System Health</h3>
+                <p style="margin-top: 1rem; color: #94a3b8;">All services are operational.</p>
+                <div style="margin-top: 2rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <small>Storage: 64% used</small>
+                    <div style="height: 4px; background: #334155; margin-top: 0.5rem; border-radius: 2px;">
+                        <div style="width: 64%; height: 100%; background: var(--primary);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="preview.html" class="back-tag">← BACK TO HOME</a>
+</body>
+
+</html>
